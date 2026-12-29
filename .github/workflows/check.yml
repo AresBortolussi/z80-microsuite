@@ -1,0 +1,36 @@
+name: Build and test in emulation
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: z80-microsuite
+      - uses: actions/checkout@v4
+        with:
+          repository: AresBortolussi/z80-minios
+          ref: v1.0.0
+          path: z80-minios
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r z80-minios/requirements.txt
+      - name: Build SjASMPlus 1.24.1
+        run: |
+          git clone --quiet --depth 1 --branch v1.24.1 --recurse-submodules --shallow-submodules https://github.com/z00m128/sjasmplus.git "$RUNNER_TEMP/sjasmplus"
+          make -C "$RUNNER_TEMP/sjasmplus" -j"$(nproc)"
+      - run: make test image SJASMPLUS="$RUNNER_TEMP/sjasmplus/sjasmplus" PYTHON=python
+        working-directory: z80-microsuite
+      - uses: actions/upload-artifact@v4
+        with:
+          name: z80-microsuite
+          path: |
+            z80-microsuite/build/cal.com
+            z80-microsuite/build/cf.img
