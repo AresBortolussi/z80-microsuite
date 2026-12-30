@@ -67,3 +67,11 @@ make test PYTHON="$PWD/.venv/bin/python"
 ```
 
 I test fanno girare tutti e due i programmi nell'emulatore. Confrontano i mesi con il calendario di Python e provano che cosa succede quando il salvataggio non riesce, il file è rovinato o la memoria finisce. Sulla scheda vera non li ho ancora provati, perché [devo montarla](https://github.com/AresBortolussi/z80-minios/blob/main/HARDWARE.md).
+
+## Com'è nata
+
+È l'ultimo pezzo di un progetto cominciato intorno al 2019: [la storia è in MiniOS](https://github.com/AresBortolussi/z80-minios#com%C3%A8-nato). Il calendario è di dicembre 2026, scritto con l'aiuto dell'AI.
+
+## Licenza
+
+Il codice è qui per essere letto. Per usarlo, copiarlo o partire da qui per altro, [chiedimi prima](LICENSE).
