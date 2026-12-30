@@ -1,15 +1,10 @@
 # Z80 Micro Suite
 
-Programmi in Forth e in assembly per [Z80 MiniOS](https://github.com/AresBortolussi/z80-minios), il sistema operativo per un computer Z80 progettato da zero.
+I programmi per [Z80 MiniOS](https://github.com/AresBortolussi/z80-minios), il sistema operativo del computer Z80 che sto progettando.
 
-> **In English:** a calendar with appointments for Z80 MiniOS, written twice: in Forth and in assembly. Both editions share the same file and pass the same tests.
+Per ora c'è un calendario con gli appuntamenti, scritto due volte: [in Forth](forth/cal.fth) e [in assembly](apps/cal.asm). L'editor [`ED`](https://github.com/AresBortolussi/z80-minios/blob/main/apps/ed.asm) è già dentro MiniOS. La prossima idea è una posta locale, ancora tutta da progettare.
 
-| Programma | Stato |
-|---|---|
-| [`CAL.FTH`](forth/cal.fth), calendario e appuntamenti in Forth | Funzionante, provato in emulazione. |
-| [`CAL`](apps/cal.asm), lo stesso programma in assembly | Funzionante, provato in emulazione. |
-| [`ED`](https://github.com/AresBortolussi/z80-minios/blob/main/apps/ed.asm), editor a righe | Funzionante, distribuito con MiniOS. |
-| Posta locale | Da progettare. |
+*In English: programs for Z80 MiniOS. So far there's a calendar with appointments, written once in Forth and once in assembly.*
 
 ```text
 os> FORTH CAL.FTH 2026-12
@@ -27,7 +22,9 @@ December 2026
 cal>
 ```
 
-## Due edizioni, un solo comportamento
+## Perché due volte
+
+Volevo vedere quanto costa scriverlo in Forth. Il sorgente è molto più corto, ma il programma si fa aspettare e lascia meno posto all'agenda. Tutti e due leggono lo stesso `AGENDA.TXT` e passano gli stessi test.
 
 | | Forth | Assembly |
 |---|---|---|
@@ -35,8 +32,6 @@ cal>
 | Avvio | `FORTH CAL.FTH 2026-12` | `CAL 2026-12` |
 | Tempo di avvio a 1,8432 MHz, in emulazione | circa 7 secondi: compila il sorgente | immediato |
 | Spazio per l'agenda | circa 9 KiB | circa 16 KiB |
-
-Le due edizioni usano lo stesso `AGENDA.TXT` e devono superare gli stessi test.
 
 ## Uso del calendario
 
@@ -71,4 +66,4 @@ make test PYTHON="$PWD/.venv/bin/python"
 ../z80-microsuite/.venv/bin/python tools/emulator.py --disk ../z80-microsuite/build/cf.img
 ```
 
-I test eseguono entrambe le edizioni sul kernel vero nell'emulatore. Confrontano i mesi con il calendario di Python e l'agenda con un modello, e provano scritture fallite, file danneggiati e memoria piena. La scheda fisica deve ancora essere collaudata: schema e guida sono nel [progetto hardware](https://github.com/AresBortolussi/z80-minios/blob/main/HARDWARE.md).
+I test fanno girare tutti e due i programmi nell'emulatore. Confrontano i mesi con il calendario di Python e provano che cosa succede quando il salvataggio non riesce, il file è rovinato o la memoria finisce. Sulla scheda vera non li ho ancora provati, perché [devo montarla](https://github.com/AresBortolussi/z80-minios/blob/main/HARDWARE.md).
