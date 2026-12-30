@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: AresBortolussi/z80-minios
-          ref: v1.0.0
+          ref: v1.1.0
           path: z80-minios
       - uses: actions/setup-python@v5
         with:
@@ -33,4 +33,5 @@ jobs:
           name: z80-microsuite
           path: |
             z80-microsuite/build/cal.com
+            z80-microsuite/forth/cal.fth
             z80-microsuite/build/cf.img

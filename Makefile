@@ -22,7 +22,8 @@ test: all minios
 # A CompactFlash image with MiniOS, its programs and the suite.
 image: all minios
 	$(PYTHON) $(MINIOS)/tools/disk_image.py $(MINIOS)/build/kernel.bin build/cf.img \
-	  $(MINIOS)/build/ed.com $(MINIOS)/build/info.com build/cal.com
+	  $(MINIOS)/build/ed.com $(MINIOS)/build/info.com $(MINIOS)/build/forth.com \
+	  build/cal.com forth/cal.fth
 
 clean:
 	rm -rf build
