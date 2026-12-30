@@ -2,6 +2,8 @@
 
 Programmi in Forth e in assembly per [Z80 MiniOS](https://github.com/AresBortolussi/z80-minios), il sistema operativo per un computer Z80 progettato da zero.
 
+> **In English:** a calendar with appointments for Z80 MiniOS, written twice: in Forth and in assembly. Both editions share the same file and pass the same tests.
+
 | Programma | Stato |
 |---|---|
 | [`CAL.FTH`](forth/cal.fth), calendario e appuntamenti in Forth | Funzionante, provato in emulazione. |
